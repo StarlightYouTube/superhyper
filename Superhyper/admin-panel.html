@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — SuperHyper</title>
+
+  <!-- FIXED CSS CONNECTION -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MOVING GRADIENT BACKGROUND -->
+  <div id="moving-gradient"></div>
+</head>
+
+<body>
+  <!-- PARTICLES LAYER (now with correct ID) -->
+  <div id="bg-particles"></div>
+
+  <!-- NAVBAR -->
+  <header class="nav glass-nav">
+    <div class="brand">SuperHyper</div>
+    <nav>
+      <a href="superhyper.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="staff-apply.html">Staff Application</a>
+      <a href="admin-panel.html" class="active">Admin</a>
+    </nav>
+
+    <div class="right-controls">
+      <div id="profile-card" class="profile-card"></div>
+
+      <!-- Hidden admin button (JS reveals it) -->
+      <a id="admin-hidden-btn" class="pixel-btn admin-hidden" style="display:none;">
+        Admin Panel
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN PANEL -->
+  <main class="container fade">
+    <section class="panel glass-box">
+      <div class="panel-head">
+        <h2>Applications</h2>
+
+        <div class="controls">
+          <input id="searchInput" placeholder="Search name / discord / email" />
+
+          <select id="roleFilter">
+            <option value="">All roles</option>
+            <option value="Staff">Staff</option>
+            <option value="GiveawayManager">GiveawayManager</option>
+            <option value="EventManager">EventManager</option>
+          </select>
+
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Denied">Denied</option>
+          </select>
+
+          <button id="refreshBtn" class="mini pixel-btn">Refresh</button>
+        </div>
+      </div>
+
+      <div id="tableArea" class="panel-body"></div>
+
+      <div class="panel-footer">
+        <div id="pagination" class="pagination"></div>
+        <div class="legend">Click an application to expand details. Use Approve / Deny to update.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEMPLATE FIXED -->
+  <template id="card-template">
+    <div class="app-card glass-box">
+      <div class="app-top">
+        <div class="title"></div>
+        <div class="meta"></div>
+      </div>
+
+      <div class="app-body collapsible">
+        <div class="answers"></div>
+      </div>
+
+      <div class="app-actions">
+        <button class="accept pixel-btn green">Approve</button>
+        <button class="deny pixel-btn red">Deny</button>
+        <button class="del pixel-btn">Delete</button>
+        <button class="copy pixel-btn">Copy Discord</button>
+      </div>
+    </div>
+  </template>
+<a id="admin-btn" href="admin-panel.html" style="display:none">Admin</a>
+  <!-- FIXED SCRIPT ORDER -->
+  <script src="particles.js" defer></script>
+  <script src="admin-panel.js" defer></script>
+</body>
+
+  <!-- Inject dynamic gradient background -->
+  <script>
+    const bg = document.createElement("div");
+    bg.className = "bg";
+    document.body.prepend(bg);
+
+    // auto-fix missing particle canvas
+    if (!document.getElementById("particles")) {
+      const c = document.createElement("canvas");
+      c.id = "particles";
+      document.body.appendChild(c);
+    }
+  </script>
+
+  <div id="bg-particles"></div>
+
+</html>

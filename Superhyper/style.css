@@ -1,0 +1,163 @@
+/* ---------------------------------------------------------
+   SuperHyper UI — Fixed + Robust (gradient, particles, z-index)
+--------------------------------------------------------- */
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html,body { height: 100%; background: transparent; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #fff; }
+
+/* THEME VARIABLES */
+:root{
+  --bg1:#3aff71;
+  --bg2:#47c0ff;
+  --bg3:#ffe066;
+  --bg4:#9e6bff;
+
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-radius: 14px;
+
+  --accent: #b3ffb7;
+  --muted: rgba(255,255,255,0.7);
+  --text: #ffffff;
+
+  --panel-padding: 18px;
+}
+
+/* BACKGROUND GRADIENT (must have .bg element in HTML) */
+.bg {
+  position: fixed; inset: 0; z-index: -4;
+  background: linear-gradient(45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+  background-size: 600% 600%;
+  animation: gradientFlow 16s ease infinite;
+  pointer-events: none;
+}
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* PARTICLES CANVAS (must have <canvas id="particles">) */
+canvas#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: .8;
+}
+
+/* NAVIGATION */
+header.nav {
+  width: 92%; max-width: 1200px; margin: 22px auto; padding: 12px 18px; border-radius: 22px;
+  background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border);
+  display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 40px rgba(0,0,0,.22);
+  position: relative; z-index: 10; /* ensure nav sits above bg and particles */
+}
+.brand { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: 1px; }
+header.nav nav { display: flex; gap: 12px; align-items: center; }
+header.nav nav a {
+  color: var(--text); text-decoration: none; padding: 8px 12px; border-radius: 10px; transition: transform .18s, background .18s, color .18s;
+  background: transparent;
+}
+header.nav nav a:hover { transform: scale(1.06); background: rgba(255,255,255,0.05); }
+header.nav nav a.active { background: rgba(255,255,255,0.10); color: var(--accent); }
+
+/* HERO */
+.hero { text-align: center; margin-top: 120px; padding: 24px; z-index: 2; position: relative; }
+.hero-title {
+  font-size: 80px; font-weight: 800; letter-spacing: 3px; color: var(--text); margin-bottom: 8px;
+  text-shadow: 0 4px 28px rgba(0,0,0,.45); animation: fadeUp .9s ease both;
+}
+.hero-subtitle { font-size: 32px; font-weight: 500; color: rgba(255,255,255,.92); margin-bottom: 18px; animation: fadeUp .9s .08s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CONTENT */
+.container { max-width: 1100px; margin: 26px auto 80px; padding: 0 18px; position: relative; z-index: 2; }
+
+/* GLASS PANEL */
+.content-panel {
+  padding: var(--panel-padding); border-radius: var(--glass-radius);
+  background: var(--glass-bg); backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border); box-shadow: 0 12px 32px rgba(0,0,0,.22);
+}
+
+/* GENERIC CARDS */
+.card { background: rgba(0,0,0,0.35); padding: 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); color: var(--text); }
+.card h3 { font-size: 18px; margin-bottom: 6px; }
+.card p { color: rgba(255,255,255,.92); line-height: 1.4; }
+
+/* STATUS BADGES */
+.status { padding: 6px 10px; border-radius: 8px; font-weight: 700; display: inline-block; }
+.status.pending  { background:#ffeb99; color:#4d3b00; }
+.status.approved { background:#a4ffb3; color:#003e0a; }
+.status.denied   { background:#ffb3b3; color:#4b0000; }
+
+/* BUTTONS — ensure text visible */
+.btn, button {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .14s, box-shadow .14s, filter .14s;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn:hover, button:hover { transform: scale(1.06); filter: brightness(1.06); }
+button.danger { background: rgba(255,80,80,0.15); }
+
+/* Form fields */
+form input, form textarea, form select {
+  width: 100%; padding: 10px; margin: 6px 0 12px 0; border-radius: 8px; color: var(--text);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); transition: 0.18s ease;
+}
+form input:focus, form textarea:focus, form select:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.07); transform: scale(1.01); }
+form label { font-weight: 700; font-size: 14px; color: var(--text); }
+
+/* USER BADGE (small corner) */
+.user-badge {
+  position: fixed; top: 18px; right: 18px; display: flex; gap: 10px; align-items: center;
+  padding: 8px 12px; border-radius: 12px;
+  background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text); font-size: 14px; z-index: 12;
+}
+.user-badge .role { font-size: 12px; color: var(--muted); }
+
+/* TOAST */
+.toast {
+  position: fixed; right: 18px; bottom: 18px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(0,0,0,0.78); border: 1px solid rgba(255,255,255,0.06);
+  color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.4); z-index: 50;
+  opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* CONTROLS / SEARCH */
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.controls input[type=search] { padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); color: var(--text); }
+
+/* PAGINATOR */
+.paginator { display:flex; gap:8px; justify-content:center; align-items:center; margin-top:12px; }
+.paginator button { padding: 6px 10px; border-radius:8px; }
+
+/* ADMIN HIDDEN BUTTON (controlled by JS) */
+#admin-hidden-btn { display: none; }
+#admin-hidden-btn.show { display: inline-block; }
+
+/* responsive */
+@media (max-width:800px) {
+  .hero-title { font-size: 44px; }
+  header.nav { padding: 10px; border-radius: 18px; }
+  .container { margin-top: 60px; }
+}
+
+/* small helpers for app-cards so text is visible */
+.app-card { background: rgba(0,0,0,0.35); color: var(--text); border-radius: 12px; padding: 12px; margin-bottom: 12px; border:1px solid rgba(255,255,255,0.04);}
+.app-top { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:8px; cursor:pointer; }
+.app-body { display:none; }
+.app-body.open { display:block; margin-top:8px; }
+.app-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }

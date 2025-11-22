@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apply — SuperHyper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="bg"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="brand">SuperHyper</div>
+    <nav>
+      <a href="superhyper.html">Home</a>
+      <a href="staff-apply.html" class="active">Apply</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container fade-in">
+    <section class="content-panel">
+
+      <h2 style="color:#fff;margin-bottom:10px;">Staff Application</h2>
+
+      <form id="applyForm">
+
+        <label>Name</label>
+        <input id="name" required />
+
+        <label>Discord tag (Starlightyoutube) or Discord ID</label>
+        <input id="discord" />
+
+        <label>Email (optional)</label>
+        <input id="email" />
+
+        <label>Role you'd like</label>
+        <select id="role">
+          <option>Staff</option>
+          <option>GiveawayManager</option>
+          <option>EventManager</option>
+        </select>
+
+        <label>Why should we pick you?</label>
+        <textarea id="why" rows="4" required></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="submit" class="btn">Submit</button>
+          <button type="button" id="clearBtn" class="btn">Clear</button>
+        </div>
+
+        <p id="status" style="margin-top:10px;color:var(--muted)"></p>
+
+      </form>
+
+    </section>
+  </main>
+
+  <!-- PARTICLES JS (same as your admin page requires) -->
+  <script>
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      size: Math.random() * 2 + 1,
+      speedX: (Math.random() - 0.5) * 0.3,
+      speedY: (Math.random() - 0.5) * 0.3,
+    });
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.speedX;
+      p.y += p.speedY;
+
+      if (p.x < 0) p.x = innerWidth;
+      if (p.x > innerWidth) p.x = 0;
+      if (p.y < 0) p.y = innerHeight;
+      if (p.y > innerHeight) p.y = 0;
+
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+  </script>
+
+  <!-- FORM SCRIPT -->
+  <script>
+  const APPS_KEY = 'superhyper_apps';
+  function loadApps(){ return JSON.parse(localStorage.getItem(APPS_KEY) || '[]'); }
+  function saveApps(v){ localStorage.setItem(APPS_KEY, JSON.stringify(v)); }
+
+  document.getElementById('applyForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    const app = {
+      id: Date.now(),
+      name: name.value,
+      discord: discord.value || null,
+      email: email.value || null,
+      role: role.value,
+      reason: why.value,
+      submitted: new Date().toISOString(),
+      status: 'Pending'
+    };
+
+    const apps = loadApps();
+    apps.unshift(app);
+    saveApps(apps);
+
+    const webhook = localStorage.getItem('superhyper_notify_webhook');
+    if(webhook){
+      try{
+        await fetch(webhook,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            username:"SuperHyper Applications",
+            embeds:[{
+              title:"New Staff Application",
+              color:65349,
+              fields:[
+                {name:"Name",value:app.name,inline:true},
+                {name:"Discord",value:app.discord||"—",inline:true},
+                {name:"Role",value:app.role,inline:true},
+                {name:"Email",value:app.email||"—"},
+                {name:"Reason",value:app.reason}
+              ],
+              timestamp:app.submitted
+            }]
+          })
+        });
+      }catch(err){
+        console.warn("Webhook failed",err);
+      }
+    }
+
+    document.getElementById('status').textContent = "Application submitted!";
+    e.target.reset();
+  });
+
+  document.getElementById("clearBtn").onclick = ()=> applyForm.reset();
+  </script>
+
+</body>
+
+
+  <!-- Inject dynamic gradient background -->
+  <script>
+    const bg = document.createElement("div");
+    bg.className = "bg";
+    document.body.prepend(bg);
+
+    // auto-fix missing particle canvas
+    if (!document.getElementById("particles")) {
+      const c = document.createElement("canvas");
+      c.id = "particles";
+      document.body.appendChild(c);
+    }
+  </script>
+
+  <div id="bg-particles"></div>
+
+</html>

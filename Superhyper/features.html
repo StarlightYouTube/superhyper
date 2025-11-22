@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features — SuperHyper</title>
+
+<!-- Minecraft Font -->
+<link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Minecraftia', sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.bg{
+    position:fixed;top:0;left:0;
+    width:100%;height:100%;
+    background:linear-gradient(45deg,#3aff71,#47c0ff,#ffe066,#9e6bff);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    z-index:-3;
+}
+@keyframes gradient{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* PARTICLES */
+canvas#particles{
+    position:fixed;
+    width:100%;height:100%;
+    pointer-events:none;
+    z-index:-2;
+}
+
+/* NAVIGATION */
+header.nav{
+    width:90%;
+    margin:auto;
+    margin-top:25px;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 20px rgba(0,255,100,0.5);
+}
+
+header.nav .brand{
+    font-size:30px;
+    text-shadow:0 0 10px rgba(0,255,100,0.5);
+}
+
+header.nav nav a{
+    text-decoration:none;
+    color:#fff;
+    margin-left:20px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+header.nav nav a:hover{
+    transform:scale(1.18);
+    color:#b3ffb7;
+}
+
+header.nav nav a.active{
+    color:#b3ffb7;
+    text-shadow:0 0 8px rgba(0,255,100,0.7);
+}
+
+/* CONTENT GLASS PANEL */
+.content{
+    width:75%;
+    margin:120px auto;
+    padding:40px 30px;
+    background:rgba(255,255,255,0.15);
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.content h2{
+    font-size:42px;
+    margin-bottom:25px;
+    text-shadow:0 0 12px rgba(0,255,100,0.5);
+}
+
+.content ul{
+    list-style:none;
+    font-size:20px;
+}
+
+.content ul li{
+    margin:12px 0;
+    padding:10px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.35);
+    border:2px solid rgba(255,255,255,0.25);
+    transition:.3s;
+}
+
+.content ul li:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+footer.foot{
+    text-align:center;
+    padding:15px;
+    position:fixed;
+    bottom:10px;
+    width:100%;
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<canvas id="particles"></canvas>
+
+<header class="nav">
+    <div class="brand">SuperHyper</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="staff-apply.html">Staff Application</a>
+    </nav>
+</header>
+
+<main class="content">
+    <h2>Server Features</h2>
+    <ul>
+        <li>⚔️ Custom PvP & Arenas</li>
+        <li>💰 Economy & Player Shops</li>
+        <li>🎯 Daily Quests & Rewards</li>
+        <li>🛡️ Anti-Cheat & Moderation</li>
+        <li>🎉 Massive Community Events</li>
+    </ul>
+</main>
+
+<footer class="foot">© SuperHyper 2025</footer>
+
+<script>
+/* PARTICLE ENGINE */
+const canvas=document.createElement("canvas");
+canvas.id="particles";
+document.body.appendChild(canvas);
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<90;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*3+1,
+        sx:Math.random()*0.3-0.15,
+        sy:Math.random()*0.3-0.15
+    })
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        p.x+=p.sx; p.y+=p.sy;
+        if(p.x<0)p.x=canvas.width;
+        if(p.x>canvas.width)p.x=0;
+        if(p.y<0)p.y=canvas.height;
+        if(p.y>canvas.height)p.y=0;
+
+        ctx.fillStyle="rgba(255,255,255,0.8)";
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+<div id="profile-card" class="profile-card"></div>
+</html>
